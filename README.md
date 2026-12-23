@@ -2,6 +2,8 @@
 
 Extensão de Chrome para marcar elementos em qualquer site e abrir issues no GitHub ou no GitLab, sem backend. O contexto (URL, seletor CSS, texto do elemento, posição, viewport) sai do DOM.
 
+![Página de uma loja com três pins numerados, o detalhe de uma anotação aberto e a barra do Modo Revisão](docs/pins.png)
+
 ## Instalar
 
 1. Abra `chrome://extensions` e ligue o **Modo do desenvolvedor**.
@@ -18,6 +20,8 @@ Extensão de Chrome para marcar elementos em qualquer site e abrir issues no Git
 1. Num site do projeto, clique em **Abrir Modo Revisão** ou aperte `Alt+R`.
 2. Clique em **Marcar ponto** e depois no elemento. O clique não chega ao site. `Esc` cancela.
 3. Escreva o comentário, ajuste prioridade e labels, e salve (`Ctrl+Enter`). A issue é criada e o pin aparece no ponto marcado.
+
+![Modal de nova anotação, com comentário, prioridade e labels](docs/anotacao.png)
 
 Clique num pin para ver o detalhe, resolver (fecha a issue, com uma nota opcional como comentário) ou reabrir.
 
@@ -56,6 +60,7 @@ Não há build: edite `src/` e recarregue a extensão.
 npm install
 npm test            # unitários
 npm run test:e2e    # extensão num Chromium real, com um GitLab falso
+npm run screenshots # refaz as imagens deste README, com uma loja fictícia
 ```
 
 O E2E usa o Chromium do Playwright em `~/.cache/ms-playwright`, ou o de `CHROME_BIN`. `SHOTS=pasta` salva capturas de tela.

@@ -7,7 +7,8 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "test:e2e": "node test/e2e.mjs",
-    "icons": "node test/support/icons.mjs"
+    "icons": "node test/support/icons.mjs",
+    "screenshots": "PORT=4321 node test/support/screenshots.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.66.1"
