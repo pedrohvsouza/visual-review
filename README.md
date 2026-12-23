@@ -58,6 +58,8 @@ npm test            # unitários
 npm run test:e2e    # extensão num Chromium real, com um GitLab falso
 ```
 
-As fontes em `fonts/` são IBM Plex, sob a licença em `fonts/OFL.txt`.
-
 O E2E usa o Chromium do Playwright em `~/.cache/ms-playwright`, ou o de `CHROME_BIN`. `SHOTS=pasta` salva capturas de tela.
+
+## Licença
+
+[GPLv3](LICENSE). As fontes em `fonts/` são IBM Plex, sob a [SIL Open Font License](fonts/OFL.txt).
