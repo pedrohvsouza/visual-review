@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Revisão Visual: configurações</title>
+    <link rel="stylesheet" href="../ui.css">
+    <link rel="stylesheet" href="options.css">
+    <script type="module" src="options.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Revisão Visual</h1>
+
+      <section aria-labelledby="projects-title">
+        <header>
+          <div>
+            <h2 id="projects-title">Projetos</h2>
+            <p class="muted">Cada projeto liga um ou mais sites a um repositório. O botão de revisão só aparece nesses sites.</p>
+          </div>
+          <button id="add-project" type="button">Adicionar projeto</button>
+        </header>
+        <ul id="projects" class="list"></ul>
+      </section>
+
+      <section aria-labelledby="accounts-title">
+        <header>
+          <div>
+            <h2 id="accounts-title">Contas</h2>
+            <p class="muted">Os tokens ficam só neste navegador, sem criptografia, e são enviados apenas ao provedor da conta.</p>
+          </div>
+          <button id="add-account" type="button">Adicionar conta</button>
+        </header>
+        <ul id="accounts" class="list"></ul>
+      </section>
+
+      <section aria-labelledby="template-title">
+        <header>
+          <div>
+            <h2 id="template-title">Template padrão</h2>
+            <p class="muted">Usado por todos os projetos que não têm template próprio.</p>
+          </div>
+        </header>
+        <form id="template-form" novalidate>
+          <label class="field"><span>Título da issue</span><input name="title" type="text" class="mono" autocomplete="off"></label>
+          <label class="field"><span>Corpo em Markdown</span><textarea name="body" class="mono" rows="17"></textarea></label>
+          <details>
+            <summary>Variáveis disponíveis</summary>
+            <dl id="variables"></dl>
+            <p class="muted">Uma linha em que todas as variáveis ficam vazias não entra na issue.</p>
+          </details>
+          <p class="message" role="status" hidden></p>
+          <div class="actions">
+            <button id="reset-template" type="button">Restaurar original</button>
+            <button class="primary" type="submit">Salvar template</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <dialog id="account-dialog" aria-labelledby="account-title">
+      <form novalidate>
+        <h2 id="account-title"></h2>
+        <fieldset class="field">
+          <legend>Provedor</legend>
+          <div class="choices">
+            <label class="check"><input type="radio" name="provider" value="github"> GitHub</label>
+            <label class="check"><input type="radio" name="provider" value="gitlab"> GitLab</label>
+          </div>
+        </fieldset>
+        <label class="field"><span>Nome</span><input name="name" type="text" autocomplete="off" placeholder="Ex.: GitHub pessoal"></label>
+        <label class="field" id="base-url-field"><span>URL base</span><input name="baseUrl" type="url" autocomplete="off"></label>
+        <label class="field"><span>Token de acesso</span><input name="token" type="password" autocomplete="off" spellcheck="false"></label>
+        <p class="hint"><span id="token-hint"></span> <a id="token-link" target="_blank" rel="noopener noreferrer">Criar token</a></p>
+        <p class="message" role="alert" hidden></p>
+        <div class="actions">
+          <button name="remove" class="danger" type="button">Excluir</button>
+          <button name="cancel" type="button">Cancelar</button>
+          <button class="primary" type="submit">Salvar conta</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="project-dialog" aria-labelledby="project-title">
+      <form novalidate>
+        <h2 id="project-title"></h2>
+        <label class="field"><span>Nome</span><input name="name" type="text" autocomplete="off"></label>
+        <label class="field"><span>Sites, um por linha</span><textarea name="hosts" class="mono" rows="3" spellcheck="false" placeholder="localhost:3000&#10;staging.meusite.com"></textarea></label>
+        <p class="hint">Sem porta, vale para qualquer porta. Use <code>*.meusite.com</code> para incluir subdomínios.</p>
+        <label class="field"><span>Conta</span><select name="accountId"></select></label>
+        <label class="field"><span>Repositório</span><input name="repo" type="text" class="mono" autocomplete="off" spellcheck="false"></label>
+        <label class="field"><span>Labels padrão, separadas por vírgula</span><input name="labels" type="text" autocomplete="off"></label>
+        <label class="field"><span>Label extra para prioridade urgente</span><input name="urgentLabel" type="text" autocomplete="off"></label>
+        <label class="check spaced"><input name="ownTemplate" type="checkbox"> Usar um template próprio neste projeto</label>
+        <div id="own-template">
+          <label class="field"><span>Título da issue</span><input name="title" type="text" class="mono" autocomplete="off"></label>
+          <label class="field"><span>Corpo em Markdown</span><textarea name="body" class="mono" rows="10"></textarea></label>
+        </div>
+        <p class="message" role="alert" hidden></p>
+        <div class="actions">
+          <button name="remove" class="danger" type="button">Excluir</button>
+          <button name="check" type="button">Testar acesso</button>
+          <button name="cancel" type="button">Cancelar</button>
+          <button class="primary" type="submit">Salvar projeto</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

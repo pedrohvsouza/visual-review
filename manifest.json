@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Revisão Visual",
+  "version": "0.2.0",
+  "description": "Marque elementos em qualquer site e abra issues no GitHub ou no GitLab.",
+  "minimum_chrome_version": "123",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Revisão Visual",
+    "default_popup": "src/popup/popup.html"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://api.github.com/*"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"]
+}

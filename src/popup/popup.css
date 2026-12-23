@@ -1,0 +1,8 @@
+body { width: 300px; background: var(--surface); }
+main { display: grid; gap: 8px; padding: 16px; }
+h1 { font-size: 15px; line-height: 22px; font-weight: 600; overflow-wrap: anywhere; }
+#detail { overflow-wrap: anywhere; }
+#action { width: 100%; margin-top: 4px; }
+.error { color: var(--danger); }
+footer { padding: 8px 16px; border-top: 1px solid var(--line); }
+footer button { min-height: 32px; margin-left: -12px; padding: 0 12px; border-color: transparent; background: transparent; }
